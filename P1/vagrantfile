@@ -24,8 +24,8 @@ Vagrant.configure("2") do |config|
 	config.vm.define "Server" do |server|
 		server.vm.hostname = "mchanliaS"
 		server.vm.network "private_network",
-			ip:SERVICES['Server'][:ip],
-			netmask:SERVICES['Server'][:netmask],
+			libvirt__ip:SERVICES['Server'][:ip],
+			libvirt__netmask:SERVICES['Server'][:netmask],
 			libvirt__network_name:SERVICES['Server'][:libvirt_net_name]
 		server.vm.provider "libvirt" do |libvirt|
 			libvirt.memory = 1024
@@ -37,8 +37,8 @@ Vagrant.configure("2") do |config|
 	config.vm.define "ServerWorker" do |serverWorker|
 		serverWorker.vm.hostname = "mchanliaSW"
 		serverWorker.vm.network "private_network",
-			ip:SERVICES['ServerWorker'][:ip],
-			netmask:SERVICES['ServerWorker'][:netmask],
+			libvirt__ip:SERVICES['ServerWorker'][:ip],
+			libvirt__netmask:SERVICES['ServerWorker'][:netmask],
 			libvirt__network_name:SERVICES['ServerWorker'][:libvirt_net_name]
 		serverWorker.vm.provider "libvirt" do |libvirt|
 			libvirt.memory = 1024
