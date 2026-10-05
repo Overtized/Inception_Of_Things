@@ -26,7 +26,7 @@ Vagrant.configure("2") do |config|
 		server.vm.network "private_network",
 			ip:SERVICES['Server'][:ip],
 			netmask:SERVICES['Server'][:netmask],
-			libvirt_net_name:SERVICES['Server'][:libvirt_net_name]
+			libvirt__network_name:SERVICES['Server'][:libvirt_net_name]
 		server.vm.provider "libvirt" do |libvirt|
 			libvirt.memory = 1024
 			libvirt.cpus = 1
@@ -39,7 +39,7 @@ Vagrant.configure("2") do |config|
 		serverWorker.vm.network "private_network",
 			ip:SERVICES['ServerWorker'][:ip],
 			netmask:SERVICES['ServerWorker'][:netmask],
-			libvirt_net_name:SERVICES['ServerWorker'][:libvirt_net_name]
+			libvirt__network_name:SERVICES['ServerWorker'][:libvirt_net_name]
 		serverWorker.vm.provider "libvirt" do |libvirt|
 			libvirt.memory = 1024
 			libvirt.cpus = 1
