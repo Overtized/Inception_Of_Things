@@ -1,49 +1,49 @@
-
 SERVICES = {
-	'Server' => {
-		ip: '192.168.56.110',
-		netmask: '255.255.255.0',
-		libvirt_net_name: 'Iot_Network'
-	},
-	'ServerWorker' => {
-		ip: '192.168.56.111',
-		netmask: '255.255.255.0',
-		libvirt_net_name: 'Iot_Network'
-	}
+    'Server' => {
+        ip: '192.168.56.110',
+        netmask: '255.255.255.0'
+    },
+    'ServerWorker' => {
+        ip: '192.168.56.111',
+        netmask: '255.255.255.0'
+    }
 }
 
 Vagrant.configure("2") do |config|
 
-	#common configuration
-	config.vm.box = "debian/trixie64" #latest debian stable release
-	config.vm.provision "shell", name:"common", path: "common_dependencies.sh"
-	config.vm.synced_folder ".", "/vagrant", disabled: true
-	# config.vm.box_check_update = true
+    config.vm.provider :libvirt do |libvirt|
+		libvirt.qemu_use_session = false      # Désactive la session utilisateur restreinte de Fedora
+		libvirt.uri = 'qemu:///system'      # Force la connexion au démon système global
+    end
 
-	#partie mchanliaS
-	config.vm.define "Server" do |server|
-		server.vm.hostname = "mchanliaS"
-		server.vm.network "private_network",
-			libvirt__ip:SERVICES['Server'][:ip],
-			libvirt__netmask:SERVICES['Server'][:netmask],
-			libvirt__network_name:SERVICES['Server'][:libvirt_net_name]
-		server.vm.provider "libvirt" do |libvirt|
-			libvirt.memory = 1024
-			libvirt.cpus = 1
-		end
-	end
+    # Common configuration
+    config.vm.box = "debian/trixie64"
+    config.vm.provision "shell", name: "common", path: "common_dependencies.sh"
+    config.vm.synced_folder ".", "/vagrant", disabled: true
 
-	#partie mchanliaSW
-	config.vm.define "ServerWorker" do |serverWorker|
-		serverWorker.vm.hostname = "mchanliaSW"
-		serverWorker.vm.network "private_network",
-			libvirt__ip:SERVICES['ServerWorker'][:ip],
-			libvirt__netmask:SERVICES['ServerWorker'][:netmask],
-			libvirt__network_name:SERVICES['ServerWorker'][:libvirt_net_name]
-		serverWorker.vm.provider "libvirt" do |libvirt|
-			libvirt.memory = 1024
-			libvirt.cpus = 1
-		end
-	end
+    # Configuration Server (mchanliaS)
+    config.vm.define "Server" do |server|
+        server.vm.hostname = "mchanliaS"
+        server.vm.network "private_network",
+            ip: SERVICES['Server'][:ip],
+            netmask: SERVICES['Server'][:netmask]
+        
+        server.vm.provider "libvirt" do |libvirt|
+            libvirt.memory = 1024
+            libvirt.cpus = 1
+        end
+    end
 
+    # Configuration ServerWorker (mchanliaSW)
+    config.vm.define "ServerWorker" do |serverWorker|
+        serverWorker.vm.hostname = "mchanliaSW"
+        serverWorker.vm.network "private_network",
+            ip: SERVICES['ServerWorker'][:ip],
+            netmask: SERVICES['ServerWorker'][:netmask]
+            
+        serverWorker.vm.provider "libvirt" do |libvirt|
+            libvirt.memory = 1024
+            libvirt.cpus = 1
+        end
+    end
 end
