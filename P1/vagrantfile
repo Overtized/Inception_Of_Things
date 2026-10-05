@@ -1,15 +1,17 @@
 Vagrant.configure("2") do |config|
-	config.vm.box = "debian/trixie64"
-	config.vm.box_check_update = true
-	config.vm.hostname = "MaxenceVM"
-	config.vm.provider "libvirt" do |libvirt|
-		libvirt.memory = 1024
-		libvirt.cpus = 1
-		# libvirt.driver = "kvm"
-	end
-	config.vm.synced_folder ".", "/vagrant", disabled: false
-	config.vm.provision "shell", inline: <<-SHELL
-		apt-get update -qq
-		apt-get install -y htop
-	SHELL
+  config.vm.box = "debian/trixie64"
+  config.vm.box_check_update = true
+  config.vm.hostname = "MaxenceVM"
+
+  config.vm.provider "libvirt" do |libvirt|
+    libvirt.memory = 1024
+    libvirt.cpus = 1
+  end
+
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.provision "shell", inline: <<-SHELL
+    apt-get update -qq
+    apt-get install -y htop
+  SHELL
 end
