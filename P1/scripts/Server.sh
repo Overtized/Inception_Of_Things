@@ -1,0 +1,1 @@
+sudo cp /var/lib/rancher/k3s/server/node-token /vagrant/node-token

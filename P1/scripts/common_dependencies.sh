@@ -5,7 +5,7 @@ apt-get update -qq
 apt-get install -y htop curl
 # curl -fsSL https://get.docker.com | sh
 curl -sfL https://get.k3s.io | sh -
-
+export INSTALL_K3S_EXEC="server --disable=traefik --disable=servicelb --disable=metrics-server"
 
 #install k3s aswell but make a script for server and one for sw
 
