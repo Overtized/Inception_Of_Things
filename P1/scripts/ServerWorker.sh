@@ -16,7 +16,5 @@ fi
 
 export K3S_URL="https://192.168.56.110:6443"
 export K3S_TOKEN=$(cat /vagrant/node-token)
-export K3S_NODE_NAME="serverworker"
-export INSTALL_K3S_EXEC="agent"
 
-curl -sfL https://get.k3s.io | sh -s - agent
+curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="agent --server $K3S_URL --token $K3S_TOKEN" sh -s -
