@@ -1,53 +1,65 @@
 SERVICES = {
-    'Server' => {
-        ip: '192.168.56.110',
-        netmask: '255.255.255.0'
-    },
-    'ServerWorker' => {
-        ip: '192.168.56.111',
-        netmask: '255.255.255.0'
-    }
+	'Server' => {
+		ip: '192.168.56.110',
+		netmask: '255.255.255.0'
+	},
+	'ServerWorker' => {
+		ip: '192.168.56.111',
+		netmask: '255.255.255.0'
+	}
 }
+
+HAS_LIBVIRT = Vagrant.has_plugin?("vagrant-libvirt")
 
 Vagrant.configure("2") do |config|
 
-    config.vm.provider :libvirt do |libvirt|
-        libvirt.qemu_use_session = false
-        libvirt.uri = 'qemu:///system'
-        
-        # PARAMÈTRES POUR ÉVITER LE CRASH VIRTUALBOX
-        libvirt.driver = "qemu"               # Émulation logicielle QEMU
-        libvirt.cpu_mode = "custom"           # Ne passe PAS les MSR de l'hôte
-        libvirt.cpu_model = "qemu64"          # Modèle CPU générique
-    end
+	if HAS_LIBVIRT
+		config.vm.provider :libvirt do |libvirt|
+			libvirt.qemu_use_session = false
+			libvirt.uri = 'qemu:///system'
 
-    config.vm.box = "debian/trixie64"
-    config.vm.provision "shell", name: "common", path: "common_dependencies.sh"
-    config.vm.synced_folder ".", "/vagrant", disabled: true
+			libvirt.driver = "qemu"               # Émulation logicielle QEMU
+			libvirt.cpu_mode = "custom"           # Ne passe PAS les MSR de l'hôte
+			libvirt.cpu_model = "qemu64"          # Modèle CPU générique
+		end
+	else
+		config.vm.provider :virtualbox do |virtualbox|
+		virtualbox.memory = 1024
+		virtualbox.cpus = 1
+		end
+	end
 
-    # Configuration Server (mchanliaS)
-    config.vm.define "Server" do |server|
-        server.vm.hostname = "mchanliaS"
-        server.vm.network "private_network",
-            ip: SERVICES['Server'][:ip],
-            netmask: SERVICES['Server'][:netmask]
-        
-        server.vm.provider "libvirt" do |libvirt|
-            libvirt.memory = 1024
-            libvirt.cpus = 1
-        end
-    end
+	config.vm.box = "debian/trixie64"
+	config.vm.provision "shell", name: "common", path: "scripts/common_dependencies.sh"
+	config.vm.synced_folder ".", "/vagrant", disabled: true
 
-    # Configuration ServerWorker (mchanliaSW)
-    config.vm.define "ServerWorker" do |serverWorker|
-        serverWorker.vm.hostname = "mchanliaSW"
-        serverWorker.vm.network "private_network",
-            ip: SERVICES['ServerWorker'][:ip],
-            netmask: SERVICES['ServerWorker'][:netmask]
-            
-        serverWorker.vm.provider "libvirt" do |libvirt|
-            libvirt.memory = 1024
-            libvirt.cpus = 1
-        end
-    end
+	# Configuration Server (mchanliaS)
+	config.vm.define "Server" do |server|
+		server.vm.hostname = "mchanliaS"
+		server.vm.network "private_network",
+			ip: SERVICES['Server'][:ip],
+			netmask: SERVICES['Server'][:netmask]
+		
+		if Vagrant.has_plugin?("vagrant-libvirt")
+			server.vm.provider "libvirt" do |libvirt|
+				libvirt.memory = 1024
+				libvirt.cpus = 1
+			end
+		end
+	end
+
+	# Configuration ServerWorker (mchanliaSW)
+	config.vm.define "ServerWorker" do |serverWorker|
+		serverWorker.vm.hostname = "mchanliaSW"
+		serverWorker.vm.network "private_network",
+			ip: SERVICES['ServerWorker'][:ip],
+			netmask: SERVICES['ServerWorker'][:netmask]
+		
+		if Vagrant.has_plugin?("vagrant-libvirt")
+			serverWorker.vm.provider "libvirt" do |libvirt|
+				libvirt.memory = 512
+				libvirt.cpus = 1
+			end
+		end
+	end
 end
