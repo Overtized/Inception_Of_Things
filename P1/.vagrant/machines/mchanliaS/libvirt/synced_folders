@@ -1,1 +1,1 @@
-{}
+{"nfs":{"/vagrant":{"type":"nfs","nfs_version":"4","nfs_udp":false,"guestpath":"/vagrant","hostpath":"/home/maxence/IOT/Inception_Of_Things/P1","disabled":false,"__vagrantfile":true,"map_uid":1000,"map_gid":1000,"uuid":"149513273","linux__nfs_options":["rw","no_subtree_check","all_squash","anonuid=1000","anongid=1000","fsid=149513273"]}}}
