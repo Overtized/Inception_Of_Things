@@ -9,7 +9,12 @@ while [[ ! -f /vagrant/node-token || i -lt 30 ]]; do
   ((i++))
 done
 
-export K3S_URL="https://192.168.56.10:6443"
+if [ ! -f /vagrant/node-token ]; then
+  echo "Erreur : Le jeton du serveur reste introuvable après 1 minute d'attente." >&2
+  exit 1
+fi
+
+export K3S_URL="https://192.168.56.110:6443"
 export K3S_TOKEN=$(cat /vagrant/node-token)
 export K3S_NODE_NAME="serverworker"
 export INSTALL_K3S_EXEC="agent"
