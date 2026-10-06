@@ -12,11 +12,15 @@ SERVICES = {
 Vagrant.configure("2") do |config|
 
     config.vm.provider :libvirt do |libvirt|
-		libvirt.qemu_use_session = false      # Désactive la session utilisateur restreinte de Fedora
-		libvirt.uri = 'qemu:///system'      # Force la connexion au démon système global
+        libvirt.qemu_use_session = false
+        libvirt.uri = 'qemu:///system'
+        
+        # PARAMÈTRES POUR ÉVITER LE CRASH VIRTUALBOX
+        libvirt.driver = "qemu"               # Émulation logicielle QEMU
+        libvirt.cpu_mode = "custom"           # Ne passe PAS les MSR de l'hôte
+        libvirt.cpu_model = "qemu64"          # Modèle CPU générique
     end
 
-    # Common configuration
     config.vm.box = "debian/trixie64"
     config.vm.provision "shell", name: "common", path: "common_dependencies.sh"
     config.vm.synced_folder ".", "/vagrant", disabled: true
