@@ -20,3 +20,14 @@ sudo chmod 644 /vagrant/node-token
 kubectl apply -f /vagrant/yaml/namespace.yaml
 
 kubectl apply -f /vagrant/yaml/cluster/
+
+if ! grep -q "app1.com" /etc/hosts; then
+	echo "192.168.56.110 app1.com" | sudo tee -a /etc/hosts
+fi
+if ! grep -q "app2.com" /etc/hosts; then
+	echo "192.168.56.110 app2.com" | sudo tee -a /etc/hosts
+fi
+if ! grep -q "app3.com" /etc/hosts; then
+	echo "192.168.56.110 app3.com" | sudo tee -a /etc/hosts
+fi
+

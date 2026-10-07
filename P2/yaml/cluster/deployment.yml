@@ -18,6 +18,63 @@ spec:
       containers:
       - name: app1
         image: paulbouwer/hello-kubernetes:1.10
+        ports:
+        - containerPort: 8080
+          name: http
         env:
         - name: MESSAGE
           value: "Hello from app1."
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app2
+  namespace: iot-namespace
+  labels:
+    app: app2
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: app2
+  template:
+    metadata:
+      labels:
+        app: app2
+    spec:
+      containers:
+      - name: app2
+        image: paulbouwer/hello-kubernetes:1.10
+        ports:
+        - containerPort: 8081
+          name: http
+        env:
+        - name: MESSAGE
+          value: "Hello from app2."
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app3
+  namespace: iot-namespace
+  labels:
+    app: app3
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app3
+  template:
+    metadata:
+      labels:
+        app: app3
+    spec:
+      containers:
+      - name: app3
+        image: paulbouwer/hello-kubernetes:1.10
+        ports:
+        - containerPort: 8082
+          name: http
+        env:
+        - name: MESSAGE
+          value: "Hello from app3."

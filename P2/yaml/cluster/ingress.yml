@@ -1,4 +1,42 @@
-#reroute traffics using ingress traefik 
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-routing
+  namespace: iot-namespace
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: app1.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: app1-service
+            port:
+              number: 8080
+  - host: app2.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: app2-service
+            port:
+              number: 8080
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: app3-service
+            port:
+              number: 8080
+
+
 
 # traefik.yaml (configuration d'installation)
 #entryPoints:
