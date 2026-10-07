@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --bind-address=192.168.56.110 --node-ip=192.168.56.110" K3S_TOKEN=123456 sh -s
+curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --bind-address=192.168.56.110 --node-ip=192.168.56.110 --disable metrics-server" K3S_TOKEN=123456 sh -s
 
 i=0
 sudo mkdir -p /vagrant
@@ -17,6 +17,6 @@ fi
 sudo cp /var/lib/rancher/k3s/server/node-token /vagrant/node-token
 sudo chmod 644 /vagrant/node-token
 
-kubectl create namespace Iot_namespace
-kubectl config set-context --current --namespace=Iot_namespace
-kubectl apply -f yaml/
+kubectl apply -f /vagrant/yaml/namespace.yaml
+
+kubectl apply -f /vagrant/yaml/cluster/

@@ -19,8 +19,8 @@ Vagrant.configure("2") do |config|
 		config.vm.provider :libvirt do |libvirt|
 			libvirt.qemu_use_session = false
 			libvirt.uri = 'qemu:///system'
-			libvirt.vm.cpus = CPU_COUNT
-			libvirt.vm.memory = MEMORY
+			libvirt.cpus = CPU_COUNT
+			libvirt.memory = MEMORY
 			libvirt.driver = "qemu"               # Émulation logicielle QEMU
 			libvirt.cpu_mode = "custom"           # Ne passe PAS les MSR de l'hôte
 			libvirt.cpu_model = "qemu64"          # Modèle CPU générique
