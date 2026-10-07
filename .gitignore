@@ -1,4 +1,2 @@
-P1/node-token
-P1/.vagrant
-P2/.vagrant
-P2/node-token
+node-token
+.vagrant/
