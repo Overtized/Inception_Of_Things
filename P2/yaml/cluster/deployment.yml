@@ -1,80 +1,80 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app1
+  name: app-one
   namespace: iot-namespace
   labels:
-    app: app1
+    app: app-one
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: app1
+      app: app-one
   template:
     metadata:
       labels:
-        app: app1
+        app: app-one
     spec:
       containers:
-      - name: app1
+      - name: app-one
         image: paulbouwer/hello-kubernetes:1.10
         ports:
         - containerPort: 8080
           name: http
         env:
         - name: MESSAGE
-          value: "Hello from app1."
+          value: "Hello from app-one."
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app2
+  name: app-two
   namespace: iot-namespace
   labels:
-    app: app2
+    app: app-two
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: app2
+      app: app-two
   template:
     metadata:
       labels:
-        app: app2
+        app: app-two
     spec:
       containers:
-      - name: app2
+      - name: app-two
         image: paulbouwer/hello-kubernetes:1.10
         ports:
         - containerPort: 8081
           name: http
         env:
         - name: MESSAGE
-          value: "Hello from app2."
+          value: "Hello from app-two."
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: app3
+  name: app-three
   namespace: iot-namespace
   labels:
-    app: app3
+    app: app-three
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: app3
+      app: app-three
   template:
     metadata:
       labels:
-        app: app3
+        app: app-three
     spec:
       containers:
-      - name: app3
+      - name: app-three
         image: paulbouwer/hello-kubernetes:1.10
         ports:
         - containerPort: 8082
           name: http
         env:
         - name: MESSAGE
-          value: "Hello from app3."
+          value: "Hello from app-three."
