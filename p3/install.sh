@@ -22,7 +22,7 @@ fi
 
 if ! k3d cluster list | grep -q "P3-CL"; then
 	echo "Creating k3d cluster..."
-	k3d cluster create P3-CL --api-port 6443 -p "8080:80@loadbalancer" -p "8888:8888@loadbalancer"
+	k3d cluster create P3-CL --api-port 6443 -p "8888:80@loadbalancer"
 fi
 
 echo "Creating kube namespaces..."
@@ -40,6 +40,10 @@ fi
 echo "deploying argoCD application..."
 kubectl apply -f ./yaml/application.yaml
 
+echo "port forwarding argoCD to 8443"
+kubectl port-forward svc/argocd-server -n argocd 8443:443 > /dev/null 2>&1 &
+
 echo -e "\n--- ArgoCd est deploye ---"
 echo -e "Mot de passe pour acceder a l'app :\n"
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
+echo -e "--- ---"
