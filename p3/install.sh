@@ -19,3 +19,7 @@ if ! systemctl list-units | grep "docker"; then
 	sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 	sudo systemctl enable --now docker
 fi
+
+# startup script for cluster
+
+kubectl apply -f /vagrant/yaml/namespace.yaml
