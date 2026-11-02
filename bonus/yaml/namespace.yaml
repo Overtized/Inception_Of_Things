@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: argocd
+  labels:
+    team: mchanlia-team
+    environment: argo-cd-prod
+  annotations:
+    owner: mchanlia
+    description: "Namespace pour Argo CD Prod"
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+  labels:
+    team: mchanlia-team
+    environment: dev-namespace
+  annotations:
+    owner: mchanlia
+    description: "Namespace pour dev"
