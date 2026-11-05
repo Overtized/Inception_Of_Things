@@ -1,5 +1,5 @@
 #!/bin/bash
-set
+set -e
 
 if ! command -v k3d &> /dev/null; then
 	echo  " installing k3d"

@@ -1,5 +1,5 @@
 #!/bin/bash
-set
+set -e
 
 if ! command -v k3d &> /dev/null; then
 	echo  " installing k3d"
@@ -47,3 +47,22 @@ echo -e "\n--- ArgoCd est deploye ---"
 echo -e "Mot de passe pour acceder a l'app :\n"
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
+
+if ! command -v gitlab &> dev/null; then
+	echo "installing gitlab..."
+	helm repo add gitlab https://charts.gitlab.io/
+	helm repo update
+fi
+
+if ! command -v gitlab &> dev/null; then
+	echo "installing Helm..."
+	curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
+fi
+
+echo "deploying chart..."
+helm upgrade --install ma-release ./confs/mon-chart
+# installer gitlab ici en utilisant helm
+#Your Gitlab instance must run locally.
+#• Configure Gitlab to make it work with your cluster.
+#• Create a dedicated namespace named gitlab.
+#• Everything you did in Part 3 must work with your local Gitlab.
