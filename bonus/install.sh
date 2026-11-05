@@ -13,6 +13,12 @@ if ! command -v kubectl &> /dev/null; then
 	sudo mv ./kubectl /usr/local/bin/kubectl
 fi
 
+if ! command -v helm &> dev/null; then
+	echo "installing Helm..."
+	curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
+fi
+
+
 if ! systemctl is-active --quiet docker; then
 	echo  " installing docker engine"
 	sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
@@ -54,10 +60,6 @@ if ! command -v gitlab &> dev/null; then
 	helm repo update
 fi
 
-if ! command -v gitlab &> dev/null; then
-	echo "installing Helm..."
-	curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4 | bash
-fi
 
 echo "deploying chart..."
 helm upgrade --install ma-release ./confs/mon-chart
