@@ -54,11 +54,9 @@ echo -e "Mot de passe pour acceder a l'app :\n"
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
 
-if ! helm repo list | grep -q "^gitlab[[:space:]]"; then
-	echo "installing gitlab..."
-	helm repo add gitlab https://charts.gitlab.io/
-	helm repo update
-fi
+echo "installing gitlab..."
+helm repo add gitlab https://charts.gitlab.io/
+helm repo update
 
 echo "deploying Gitlab chart..."
 helm upgrade --install gitlab gitlab/gitlab \
@@ -66,9 +64,7 @@ helm upgrade --install gitlab gitlab/gitlab \
   -n gitlab \
   -f ./confs/gitlab-values.yaml \
   --timeout 600s \
-  --skip-crds \
-  --no-hooks
-
+  --skip-crds
 echo -e "\n--- Gitlab est en cours de déploiement ---"
 echo "Attente de la création du mot de passe root (cela prend environ 3 à 5 minutes)..."
 
