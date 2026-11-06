@@ -26,9 +26,9 @@ if ! systemctl is-active --quiet docker; then
 	sudo systemctl enable --now docker
 fi
 
-if ! k3d cluster list | grep -q "P3-CL"; then
+if ! k3d cluster list | grep -q "Bonus-CL"; then
 	echo "Creating k3d cluster..."
-	k3d cluster create P3-CL --api-port 6443 -p "8888:80@loadbalancer"
+	k3d cluster create Bonus-CL --api-port 6443 -p "8888:80@loadbalancer"
 fi
 
 echo "Creating kube namespaces..."
@@ -54,17 +54,31 @@ echo -e "Mot de passe pour acceder a l'app :\n"
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
 
-if ! command -v gitlab &> dev/null; then
+if ! helm repo list | grep -q "^gitlab[[:space:]]"; then
 	echo "installing gitlab..."
 	helm repo add gitlab https://charts.gitlab.io/
 	helm repo update
 fi
 
+echo "deploying Gitlab chart..."
+helm upgrade --install gitlab gitlab/gitlab \
+  --version 7.11.3 \
+  -n gitlab \
+  -f ./confs/gitlab-values.yaml \
+  --timeout 600s \
+  --skip-crds \
+  --no-hooks
 
-echo "deploying chart..."
-helm upgrade --install ma-release ./confs/mon-chart
-# installer gitlab ici en utilisant helm
-#Your Gitlab instance must run locally.
-#• Configure Gitlab to make it work with your cluster.
-#• Create a dedicated namespace named gitlab.
-#• Everything you did in Part 3 must work with your local Gitlab.
+echo -e "\n--- Gitlab est en cours de déploiement ---"
+echo "Attente de la création du mot de passe root (cela prend environ 3 à 5 minutes)..."
+
+# Boucle d'attente pour s'assurer que le secret existe avant de le décoder
+while ! kubectl get secret gitlab-gitlab-initial-root-password -n gitlab > /dev/null 2>&1; do
+    sleep 5
+done
+
+echo -e "\n--- Gitlab est en cours de déploiement ---"
+echo "Cela peut prendre 5 à 10 minutes..."
+echo "Mot de passe root Gitlab :"
+kubectl get secret gitlab-gitlab-initial-root-password -n gitlab -o jsonpath="{.data.password}" | base64 -d
+echo -e "\n--- ---"

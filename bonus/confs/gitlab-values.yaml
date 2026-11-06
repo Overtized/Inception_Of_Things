@@ -1,0 +1,43 @@
+global:
+  hosts:
+    domain: gitlab.local
+    https: false
+    gitlab:
+      name: gitlab.local
+  ingress:
+    configureCertmanager: false
+    class: traefik
+    annotations:
+      kubernetes.io/ingress.class: traefik
+  gatewayAPI:
+    installCRDs: false
+  shell:
+    enabled: false
+
+certmanager-issuer:
+  email: mchanlia@student.42.fr
+
+certmanager:
+  install: false
+prometheus:
+  install: false
+gitlab-runner:
+  install: false
+nginx-ingress:
+  enabled: false
+
+gitlab:
+  webservice:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 900M
+  sidekiq:
+    minReplicas: 1
+    maxReplicas: 1
+    resources:
+      requests:
+        cpu: 100m
+        memory: 400M

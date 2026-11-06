@@ -20,3 +20,16 @@ metadata:
   annotations:
     owner: mchanlia
     description: "Namespace pour dev"
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gitlab
+  labels:
+    team: mchanlia-team
+    environment: gitlab-local
+  annotations:
+    owner: mchanlia
+    description: "Namespace pour Gitlab"
+
