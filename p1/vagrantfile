@@ -31,7 +31,7 @@ Vagrant.configure("2") do |config|
 
 	config.vm.box = "debian/trixie64"
 	config.vm.provision "shell", name: "common", path: "scripts/common_dependencies.sh"
-	config.vm.synced_folder ".", "/vagrant"
+	config.vm.synced_folder ".", "/vagrant", type: "nfs"
 
 	# Configuration Server (mchanliaS)
 	config.vm.define "mchanliaS" do |mchanliaS|
