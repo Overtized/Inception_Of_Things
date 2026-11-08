@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: app-one
-        image: paulbouwer/hello-kubernetes:1.10
+        image: paulbouwer/hello-kubernetes:1.11
         ports:
         - containerPort: 8080
           name: http
@@ -44,7 +44,7 @@ spec:
     spec:
       containers:
       - name: app-two
-        image: paulbouwer/hello-kubernetes:1.10
+        image: paulbouwer/hello-kubernetes:1.11
         ports:
         - containerPort: 8081
           name: http
@@ -71,7 +71,7 @@ spec:
     spec:
       containers:
       - name: app-three
-        image: paulbouwer/hello-kubernetes:1.10
+        image: paulbouwer/hello-kubernetes:1.11
         ports:
         - containerPort: 8082
           name: http
