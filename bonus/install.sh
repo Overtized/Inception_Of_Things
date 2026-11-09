@@ -61,12 +61,14 @@ helm repo update
 
 echo "deploying Gitlab chart via Helm..."
 helm upgrade --install gitlab gitlab/gitlab \
-  --version 7.11.3 \
+  --version 7.11.10 \
   -n gitlab \
   -f ./confs/gitlab-values.yaml \
   --timeout 600s \
   --skip-crds
 echo "Attente de la création du mot de passe root (cela prend environ 3 à 5 minutes)..."
+
+kubectl port-forward svc/gitlab-gitlab-shell 2222:22 -n gitlab  > /dev/null 2>&1 &
 
 while ! kubectl get secret gitlab-gitlab-initial-root-password -n gitlab > /dev/null 2>&1; do
     sleep 5

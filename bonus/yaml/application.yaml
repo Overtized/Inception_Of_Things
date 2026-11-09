@@ -6,11 +6,11 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Overtized/mchanlia_ArgoCD.git
-    targetRevision: main
-    path: config/
+    repoURL: 'http://cluster.local'
+    targetRevision: HEAD
+    path: app
   destination:
-    server: https://kubernetes.default.svc
+    server: 'https://default.svc'
     namespace: dev
   syncPolicy:
     automated:

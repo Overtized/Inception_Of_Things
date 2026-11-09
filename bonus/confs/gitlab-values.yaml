@@ -9,6 +9,9 @@ global:
   postgresql:
     checkConfig: false
 
+certmanager-issuer:
+  email: mchanlia@42.student.fr
+
 certmanager:
   install: false
 nginx-ingress:
