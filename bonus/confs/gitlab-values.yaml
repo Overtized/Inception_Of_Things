@@ -19,12 +19,34 @@ certmanager-issuer:
 
 certmanager:
   install: false
+nginx-ingress:
+  enabled: false
 prometheus:
   install: false
 gitlab-runner:
   install: false
-nginx-ingress:
-  enabled: false
+registry:
+  enable: true
+
+postgresql:
+  install: true
+  image:
+    registry: docker.io
+    repository: bitnamicharts/postgresql
+    tag: "18.12.18"
+
+redis:
+  install: true
+  image:
+    registry: docker.io
+    repository: bitnamicharts/redis
+    tag: "28.3.12"
+minio:
+  install: true
+  image:
+    registry: docker.io
+    repository: bitnamicharts/minio
+    tag: "17.0.21"
 
 gitlab:
   webservice:

@@ -26,9 +26,9 @@ if ! systemctl is-active --quiet docker; then
 	sudo systemctl enable --now docker
 fi
 
-if ! k3d cluster list | grep -q "Bonus-CL"; then
+if ! k3d cluster list | grep -q "BONUS-CL"; then
 	echo "Creating k3d cluster..."
-	k3d cluster create Bonus-CL --api-port 6443 -p "8888:80@loadbalancer"
+	k3d cluster create BONUS-CL --api-port 6443 -p "8888:80@loadbalancer"
 fi
 
 echo "Creating kube namespaces..."
@@ -54,27 +54,25 @@ echo -e "Mot de passe pour acceder a l'app :\n"
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
 
-echo "installing gitlab..."
+echo "fetching gitlab repo for Helm..."
 helm repo add gitlab https://charts.gitlab.io/
 helm repo update
 
-echo "deploying Gitlab chart..."
+echo "deploying Gitlab chart via Helm..."
 helm upgrade --install gitlab gitlab/gitlab \
   --version 7.11.3 \
   -n gitlab \
   -f ./confs/gitlab-values.yaml \
   --timeout 600s \
   --skip-crds
-echo -e "\n--- Gitlab est en cours de déploiement ---"
 echo "Attente de la création du mot de passe root (cela prend environ 3 à 5 minutes)..."
 
-# Boucle d'attente pour s'assurer que le secret existe avant de le décoder
 while ! kubectl get secret gitlab-gitlab-initial-root-password -n gitlab > /dev/null 2>&1; do
     sleep 5
 done
 
 echo -e "\n--- Gitlab est en cours de déploiement ---"
-echo "Cela peut prendre 5 à 10 minutes..."
+echo "Cela peut prendre 5 à 10 minutes pour que tout soit fonctionnel..."
 echo "Mot de passe root Gitlab :"
 kubectl get secret gitlab-gitlab-initial-root-password -n gitlab -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
