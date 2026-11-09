@@ -80,3 +80,20 @@ echo "username root"
 echo "Mot de passe root Gitlab :"
 kubectl get secret gitlab-gitlab-initial-root-password -n gitlab -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
+
+
+#
+# 1. Création du Secret SSH dans ArgoCD
+#kubectl create secret generic repo-gitlab-ssh \
+#  -n argocd \
+#  --from-literal=type=git \
+#  --from-literal=url=ssh://git@gitlab-gitlab-shell.gitlab.svc.cluster.local:22/root/iot-infra.git \
+#  --from-file=sshPrivateKey=$HOME/.ssh/id_ed25519 \
+#  --from-literal=insecure=true
+#
+# 2. Application du label obligatoire ArgoCD
+#kubectl label secret repo-gitlab-ssh -n argocd argocd.argoproj.io/secret-type=repository
+#
+# 3. Application du manifest d'application
+#kubectl apply -f ./yaml/application.yaml -n argocd
+#
