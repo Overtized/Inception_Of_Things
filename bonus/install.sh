@@ -50,6 +50,7 @@ echo "port forwarding argoCD to 8443"
 kubectl port-forward svc/argocd-server -n argocd 8443:443 > /dev/null 2>&1 &
 
 echo -e "\n--- ArgoCd est deploye ---"
+echo -e "username admin"
 echo -e "Mot de passe pour acceder a l'app :\n"
 kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
@@ -73,6 +74,7 @@ done
 
 echo -e "\n--- Gitlab est en cours de déploiement ---"
 echo "Cela peut prendre 5 à 10 minutes pour que tout soit fonctionnel..."
+echo "username root"
 echo "Mot de passe root Gitlab :"
 kubectl get secret gitlab-gitlab-initial-root-password -n gitlab -o jsonpath="{.data.password}" | base64 -d
 echo -e "\n--- ---"
