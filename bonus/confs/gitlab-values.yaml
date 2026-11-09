@@ -1,21 +1,13 @@
 global:
+  edition: ce
   hosts:
-    domain: gitlab.local
+    domain: local
     https: false
-    gitlab:
-      name: gitlab.local
   ingress:
     configureCertmanager: false
     class: traefik
-    annotations:
-      kubernetes.io/ingress.class: traefik
-  gatewayAPI:
-    installCRDs: false
-  shell:
-    enabled: false
-
-certmanager-issuer:
-  email: mchanlia@student.42.fr
+  postgresql:
+    checkConfig: false
 
 certmanager:
   install: false
@@ -25,28 +17,32 @@ prometheus:
   install: false
 gitlab-runner:
   install: false
-registry:
-  enable: true
 
 postgresql:
   install: true
   image:
     registry: docker.io
-    repository: bitnamicharts/postgresql
-    tag: "18.12.18"
+    repository: postgres
+    tag: "14.9"
+  metrics:
+    enabled: false
 
 redis:
   install: true
   image:
     registry: docker.io
-    repository: bitnamicharts/redis
-    tag: "28.3.12"
+    repository: redis
+    tag: "7.0"
+  metrics:
+    enabled: false
+
 minio:
   install: true
-  image:
-    registry: docker.io
-    repository: bitnamicharts/minio
-    tag: "17.0.21"
+  image: "cgr.dev/chainguard/minio"
+  imageTag: "latest-dev"
+  minioMc:
+    image: "cgr.dev/chainguard/minio-client"
+    tag: "latest-dev"
 
 gitlab:
   webservice:
@@ -55,11 +51,16 @@ gitlab:
     resources:
       requests:
         cpu: 100m
-        memory: 900M
+        memory: 600M
   sidekiq:
     minReplicas: 1
     maxReplicas: 1
     resources:
       requests:
+        cpu: 50m
+        memory: 300M
+  gitaly:
+    resources:
+      requests:
         cpu: 100m
-        memory: 400M
+        memory: 200M
